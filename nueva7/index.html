@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="navbar">
+    <h1></h1>
+    <div>
+      <a href="pagina1.html">PARA COCINNAR</a>
+      <a href="pagina2.html">PARA SERVIR</a>
+    </div>
+  </div>
+  <div class="contenido">
+    <center> 
+    <h2>Bienvenidos a COCINA DE BERE</h2>
+    <p>COCINA CON LA MAYOR SEGURIDAD Y COMODIDAD QUE ERECCES </p>
+    </center>
+    <center><img src="logo.jpg" width="400px" height="400px"></center>
+  </div>
+
+  <div class="navbar"> 
+  <footer>
+    <span id="contador"></span>
+  </footer>
+
+  <script>
+    
+    let visitas = localStorage.getItem("contadorVisitas");
+    if (!visitas) {
+      visitas = 1;
+    } else {
+      visitas = parseInt(visitas) + 1;
+    }
+    localStorage.setItem("contadorVisitas", visitas);
+
+    document.getElementById("contador").textContent =
+      "Número de visitas a esta página: " + visitas;
+  </script>
+  </div>
+</body>
+</html>

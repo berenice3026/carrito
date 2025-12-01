@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="navbar">
+    <h1></h1>
+    <div>
+      <a href="pagina1.html">PARA COCINNAR</a>
+      <a href="pagina2.html">PARA SERVIR</a>
+    </div>
+  </div>
+    <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('JUEGO DE PLATOS')">Agregar al carrito</button>
+    <img src="platos.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">JUEGO DE PLATOS</div>
+      <div class="card-description">
+        $269
+        CUATRO PATOS DE CERAMICA CON ACABADO MATE Y BORDE SUTILMENTE ELEVADO
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('JUEGO DE VASOS')">Agregar al carrito</button>
+    <img src="vasos.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">JUEGO DE VASOS</div>
+      <div class="card-description">
+        $300
+        CONJUNTO DE VASOS DE VIDRIO TALLADO
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('CUBIERTOS')">Agregar al carrito</button>
+    <img src="cubiertos.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">CUBIERTOS </div>
+      <div class="card-description">
+        $500
+        JUEGO DE  16 CUBIERTTOS DE ACERO INOXIDABLE CON ACABADO DORADO
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('FUENTE')">Agregar al carrito</button>
+    <img src="fuente.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">FUENTE</div>
+      <div class="card-description">
+        $400
+        FUENTE DE CERAMICA CON BASE COLOR GRIS
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('ENSALADERAS')">Agregar al carrito</button>
+    <img src="ensaladeras.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">ENSALADERAS</div>
+      <div class="card-description">
+        $500
+        JUEGO DE RECIPIENTES DE VIDRIO PARA ENSALADA O FRUTAS 
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('PINZAS PARA ENSALADA')">Agregar al carrito</button>
+    <img src="pinzas.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">PINZAS PARA ENSALADA/BUFFET</div>
+      <div class="card-description">
+        $200
+        PINZAS DE ACERO INOXIDABLECON CON  ACABADO DORADO
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="carrito">
+    <h2>Carrito</h2>
+    <div class="contador">Productos en el carrito: <span id="cantidad">0</span></div>
+    <ul id="listaCarrito"></ul>
+  </div>
+  <div class="navbar"> 
+   <footer>
+    <span id="contador"></span>
+  </footer>
+  <main>
+     <script>
+    let cantidad = 0;
+    const listaCarrito = document.getElementById("listaCarrito");
+    const cantidadSpan = document.getElementById("cantidad");
+
+    function agregarAlCarrito(producto) {
+      cantidad++;
+      cantidadSpan.textContent = cantidad;
+
+      const li = document.createElement("li");
+      li.textContent = producto;
+      listaCarrito.appendChild(li);
+    }
+    </script>
+  </main>
+
+  <script>
+    
+    let visitas = localStorage.getItem("contadorVisitas");
+    if (!visitas) {
+      visitas = 1;
+    } else {
+      visitas = parseInt(visitas) + 1;
+    }
+    localStorage.setItem("contadorVisitas", visitas);
+
+    document.getElementById("contador").textContent =
+      "Número de visitas a esta página: " + visitas;
+  </script>
+  </div>
+</body>
+</html>

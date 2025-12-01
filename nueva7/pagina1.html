@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="navbar">
+    <h1></h1>
+    <div>
+      <a href="pagina1.html">PARA COCINNAR</a>
+      <a href="pagina2.html">PARA SERVIR</a>
+    </div>
+  </div>
+    <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('OLLA')">Agregar al carrito</button>
+    <img src="olla.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">OLLA</div>
+      <div class="card-description">
+        $500
+        OLLA DE ACERO INOXIDABLE CON TAPA DE VIDRIO,DISEÑO MODERNO
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('SARTEN')">Agregar al carrito</button>
+    <img src="sarten.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">SARTEN</div>
+      <div class="card-description">
+        $300
+        SARTEN ANTIADHERENTE DE CERAMICA ILKO
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('MOLDES PARA HORNEAR')">Agregar al carrito</button>
+    <img src="hornear.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">MOLDES PARA HORNEAR</div>
+      <div class="card-description">
+        $400
+        JUEGO DE OLDES CON REVESTIMIENTO ANTIADHERENTE Y LATERALES DESMONTABLES 
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('JUEGO DE CUCHILLOS')">Agregar al carrito</button>
+    <img src="cuchillos.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">JUEGO DE CUCHILLOS </div>
+      <div class="card-description">
+        $500
+        JUEGO DE CUCHILLOS DE COCINA QUO CON HOJAS DE ACERO INOXIDABLE, MANGOS DE MADERA,DISTINTOS TAMAÑOS 
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('TABLAS PARA CORTAR')">Agregar al carrito</button>
+    <img src="tablas.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">TABLAS PARA CORTAR</div>
+      <div class="card-description">
+        $300
+        JUEGO DE TABLAS PARA CORTAR DE BAMBU,CON TRES DIFERENTES TAMAÑOS
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="card">
+    <button class="boton" onclick="agregarAlCarrito('ESPUMADERA')">Agregar al carrito</button>
+    <img src="colador.jpg" width="100px" height="100px">
+    <div class="card-content">
+      <div class="card-title">ESPUMADERA/COLADOR</div>
+      <div class="card-description">
+        $100
+        ESPUMADERA DE  ACERO INOXIDABLE CON MALLA DE ALAMBRE,DISEÑO SIMPLE Y MANGO LARGO.
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <div class="carrito">
+    <h2>Carrito</h2>
+    <div class="contador">Productos en el carrito: <span id="cantidad">0</span></div>
+    <ul id="listaCarrito"></ul>
+  </div>
+  <div class="navbar"> 
+   <footer>
+    <span id="contador"></span>
+  </footer>
+  <main>
+     <script>
+    let cantidad = 0;
+    const listaCarrito = document.getElementById("listaCarrito");
+    const cantidadSpan = document.getElementById("cantidad");
+
+    function agregarAlCarrito(producto) {
+      cantidad++;
+      cantidadSpan.textContent = cantidad;
+
+      const li = document.createElement("li");
+      li.textContent = producto;
+      listaCarrito.appendChild(li);
+    }
+    </script>
+  </main>
+
+  <script>
+    
+    let visitas = localStorage.getItem("contadorVisitas");
+    if (!visitas) {
+      visitas = 1;
+    } else {
+      visitas = parseInt(visitas) + 1;
+    }
+    localStorage.setItem("contadorVisitas", visitas);
+
+    document.getElementById("contador").textContent =
+      "Número de visitas a esta página: " + visitas;
+  </script>
+  </div>    
+</body>
+</html>
